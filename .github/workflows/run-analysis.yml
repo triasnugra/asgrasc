@@ -1,0 +1,87 @@
+name: run-analysis
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"      # tiap 15 menit (GitHub dapat menunda beberapa menit)
+  push:
+    branches: [main, master]
+    paths:
+      - "index.html"
+      - "scalp/**"
+      - "config.yaml"
+      - "requirements.txt"
+      - ".github/workflows/run-analysis.yml"
+  workflow_dispatch:
+    inputs:
+      demo:
+        description: "Mode demo (data sintetis, TIDAK menulis ledger)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scalp-engine
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit test (gagal = tidak deploy)
+        run: python -m pytest tests -q
+      - name: Jalankan mesin
+        env:
+          INPUT_DEMO: ${{ github.event.inputs.demo }}
+          LOG_LEVEL: INFO
+        run: |
+          ARGS=""
+          if [ "$INPUT_DEMO" = "true" ]; then ARGS="--demo"; fi
+          python -m scalp.main $ARGS
+      - name: Bangun situs
+        run: |
+          if [ "$INPUT_DEMO" = "true" ]; then python -m scalp.report.build --data-dir data/_demo; else python -m scalp.report.build; fi
+        env:
+          INPUT_DEMO: ${{ github.event.inputs.demo }}
+      - name: Commit ledger (hanya jika berubah)
+        if: ${{ github.event.inputs.demo != 'true' }}
+        run: |
+          git config user.name "scalp-engine-bot"
+          git config user.email "scalp-engine-bot@users.noreply.github.com"
+          git add data/signals.jsonl data/outcomes.json 2>/dev/null || true
+          git diff --cached --quiet && echo "Tidak ada perubahan ledger" && exit 0
+          git commit -m "chore: ledger $(date -u +'%Y-%m-%d %H:%M') UTC [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            echo "Push gagal (percobaan $i)"; sleep 5
+          done
+          echo "::warning::Push ledger gagal"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: analyze
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
