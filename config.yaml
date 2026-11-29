@@ -1,0 +1,120 @@
+# =====================================================================
+# Konfigurasi mesin scalping (metode Eliz). SEMUA parameter ada di sini.
+# Semua angka adalah HIPOTESIS operasional dari aturan yang aslinya
+# diskresioner. Jangan diubah hanya karena satu backtest (data snooping).
+# =====================================================================
+data:
+  providers: [binance, bitget, okx, bybit, gate]   # urutan fallback otomatis
+  retries: 3
+  backoff_seconds: 1.5
+  timeout_seconds: 15
+  workers: 6                  # unduhan paralel per koin
+  max_run_seconds: 240        # anggaran waktu pemindaian; sisa koin dilewati
+
+timeframes: {htf: 4h, setup: 1h, trigger: 15m, eval: 1m}
+candles: {1d: 60, 4h: 260, 1h: 400, 15m: 300}   # jumlah candle tertutup yang diambil
+
+universe:
+  top_n: 30                   # Top-N berdasarkan volume 24 jam USDT
+  min_quote_volume_usd: 15000000
+  whitelist: []               # selalu ikut (jika ada di provider)
+  blacklist: []               # tidak pernah ikut
+  context: [BTCUSDT, ETHUSDT] # selalu dimuat sebagai konteks
+  stable_bases: [USDC, FDUSD, TUSD, USDP, DAI, USD1, USDE, EUR, EURI, AEUR, PYUSD, XUSD, BFUSD]
+
+range:                        # deteksi range (skala ATR H1, bukan persen tetap)
+  windows: [36, 72, 120]      # panjang jendela (candle H1)
+  exclude_recent: 3           # candle terbaru tidak ikut membentuk kotak (agar sweep terbaca)
+  pivot_left: 3
+  pivot_right: 2
+  touch_tol_atr: 0.5          # toleransi sentuh tepi, dalam ATR H1
+  min_touches: 2
+  min_height_atr: 3.0
+  max_height_atr: 14.0
+  min_inside_frac: 0.88       # minimal 88% close berada di dalam kotak
+  max_drift_frac: 0.5         # drift close awal->akhir maks 0.5 x tinggi kotak
+  edge_frac: 0.25             # zona tepi = 25% dari tinggi kotak (tengah = no-man's land)
+
+levels:
+  cluster_pct: 0.35           # pivot dalam jarak ini digabung jadi satu level (%)
+  pool_pct: 0.2               # equal highs/lows (proksi likuiditas) (%)
+  bounce_move_atr: 1.0        # pantulan dianggap sah jika menjauh >= 1 ATR
+  bounce_window: 8
+  fvg_min_atr: 0.35
+  impulse_min_pct: 5.0        # impuls minimum untuk zona pullback Fibonacci
+  fib_zone: [0.5, 0.75]
+
+triggers:
+  entry_tol_pct: 0.2          # toleransi zona entry di sekitar level (%)
+  max_entry_dist_atr: 1.0     # sinyal dibuang jika harga > 1 ATR H1 dari entry (anti-basi)
+  stop_run:                   # trigger 1: deviation / liquidity sweep
+    window_bars: 24           # sweep harus terjadi dalam 24 candle 15m terakhir
+    min_pen_atr: 0.15         # wick menembus level minimal 0.15 ATR H1
+    max_pen_atr: 1.5
+    reclaim_bars: 5           # close kembali ke dalam <= 5 candle 15m
+    vol_spike: 1.5
+    three_tap_lookback: 96    # candle 15m untuk mencari tap berurutan
+  break_retest:               # trigger 2: breakout close + volume -> retest
+    window_bars: 36           # breakout dalam 36 candle H1 terakhir
+    min_break_atr: 0.25
+    vol_mult: 1.5
+    min_body_atr: 0.5
+    hold_bars: 1              # candle H1 tambahan yang harus bertahan
+  reclaim:                    # trigger 3: reclaim level / pullback ke zona
+    min_lost_bars: 4          # minimal 4 close H1 di sisi salah sebelum reclaim
+    max_lost_bars: 60
+    window_bars: 12
+    pullback_confirm: true
+    sl_cap_atr: 1.5           # SL reclaim: di balik ekstrem excursion, dibatasi 1.5 ATR H1
+
+risk:
+  sl_buffer_atr: 0.3          # buffer SL di balik ekstrem struktural (ATR H1)
+  min_stop_pct: 1.0           # SL lebih rapat dari ini diperlebar (biaya fee terlalu besar)
+  max_stop_pct: 4.0           # SL lebih lebar dari ini DIBUANG (leverage 2-4%)
+  tp1_min_r: 1.2
+  tp2_min_r: 2.0
+  min_rr: 1.5                 # RR gabungan minimum
+  tp1_close_pct: 50
+  be_offset_pct: 0.1          # SL pindah ke BE + offset setelah TP1
+  fee_pct_roundtrip: 0.14     # fee 2x taker + slippage kasar
+  max_fee_r: 0.18             # fee/stop% maksimum (dalam R)
+  max_leverage: 10
+  account_risk_pct: 1.0       # default risiko per trade untuk kalkulator
+
+scoring:                      # bobot transparan; tampil di dashboard
+  min_score: 5.5              # ambang publikasi (grade B)
+  grade_a: 7.5
+  trigger_base: 3.0
+  fresh_level: 1.0            # pantulan pertama
+  second_level: 0.5
+  worn_level: -1.0            # pantulan ke-3+
+  at_edge: 1.0
+  htf_confluence: 1.0
+  bias_aligned: 1.5
+  bias_counter: -2.0
+  counter_min_rr: 2.0
+  volume_spike: 1.0
+  pool_swept: 0.5
+  divergence: 0.5
+  ema_flip: 0.5
+  candle: 0.5
+  three_tap: 0.5
+  weekend_extra: 1.0          # akhir pekan: ambang dinaikkan
+
+filters:
+  low_volume_ratio: 0.6       # rata-rata 4 candle H1 < 0.6 x median 72 => blok
+  event_blackouts: []         # contoh: ["2026-12-09T18:00:00Z/2026-12-09T21:00:00Z"]
+
+gate:
+  max_active: 5
+  max_per_day: 10
+  pending_expiry_hours: 6     # scalp: jam, bukan hari
+  max_hold_hours: 36
+  zone_cooldown_hours: 12
+  sl_cooldown_hours: 8
+
+backtest:
+  days: 30
+  step_hours: 2
+  top_n: 12
+  warmup_h1: 400

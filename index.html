@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesin Scalping Eliz</title>
+<style>
+:root{--bg:#f4f5f2;--panel:#fff;--ink:#16201c;--mut:#5d6b64;--line:#d9ded9;--long:#0a7d4f;--short:#b3261e;--acc:#1b4fd8;--warn:#9a6700;--chip:#e9ede9}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1311;--panel:#161d1a;--ink:#e6ece8;--mut:#8fa097;--line:#27322d;--long:#3ddc97;--short:#ff6b6b;--acc:#7aa2ff;--warn:#e3b341;--chip:#1f2824}}
+:root{color-scheme:light dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:14px 16px 0;max-width:1100px;margin:auto}
+h1{font-size:18px;margin:0 0 2px}.sub{color:var(--mut);font-size:13px}
+nav{display:flex;gap:4px;overflow-x:auto;padding:10px 16px;max-width:1100px;margin:auto;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav a{padding:7px 12px;border-radius:8px;color:var(--mut);text-decoration:none;white-space:nowrap;font-size:14px}
+nav a.on{background:var(--ink);color:var(--bg)}nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{max-width:1100px;margin:auto;padding:14px 16px 60px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card h3{margin:0 0 4px;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.long{color:var(--long)}.short{color:var(--short)}.mut{color:var(--mut)}.warn{color:var(--warn)}
+.chip{display:inline-block;background:var(--chip);border-radius:6px;padding:1px 8px;font-size:12px;margin:2px 4px 2px 0}
+.ladder{position:relative;height:150px;margin:10px 0 8px 0;border-left:2px solid var(--line);margin-left:6px}
+.ladder .m{position:absolute;left:0;right:0;display:flex;justify-content:space-between;font-size:12px;border-top:1px dashed var(--line);padding-left:8px}
+.ladder .m b{font-weight:600}.tp{border-color:var(--long)!important;color:var(--long)}.sl{border-color:var(--short)!important;color:var(--short)}.en{border-color:var(--ink)!important}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{color:var(--mut);font-weight:500}
+.tw{overflow-x:auto}.kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.kpi span{display:block;color:var(--mut);font-size:12px}.kpi b{font-size:20px}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:10px}
+details{margin-top:8px}summary{cursor:pointer;color:var(--mut);font-size:13px}
+input,select,button{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+button{cursor:pointer}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+#chart{height:420px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+.bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+footer{max-width:1100px;margin:auto;padding:0 16px 40px;color:var(--mut);font-size:12px}
+@media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--mut)}}
+</style>
+</head>
+<body>
+<header><h1>Mesin Scalping — metode Eliz</h1><div class="sub" id="stamp">memuat…</div></header>
+<nav id="nav"></nav>
+<main id="app"><div class="empty">Memuat data…</div></main>
+<footer>Hanya analisis, bukan saran finansial dan bukan jaminan profit. Semua angka adalah hipotesis operasional. Heatmap likuiditas tidak tersedia gratis: mesin memakai proksi (equal highs/lows belum tersapu, lonjakan volume) dan itu tidak pernah menjadi trigger tunggal.</footer>
+<script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+<script>
+const PAGES=[["aktif","Sinyal aktif"],["watch","Watchlist"],["koin","Detail koin"],["riwayat","Riwayat"],["performa","Performa"],["pasar","Kondisi pasar"],["status","Status mesin"]];
+const D={};let chart=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=(n,d)=>n==null||isNaN(n)?"-":new Intl.NumberFormat("id-ID",{maximumFractionDigits:d??(Math.abs(n)>=1000?2:Math.abs(n)>=1?4:7)}).format(n);
+const pct=n=>n==null?"-":num(n*100,1)+"%";
+const wib=t=>t?new Date(t).toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})+" WIB":"-";
+const cls=d=>d==="LONG"?"long":d==="SHORT"?"short":"mut";
+const get=async u=>{try{const r=await fetch(u,{cache:"no-store"});return r.ok?await r.json():null}catch(e){return null}};
+function nav(){const h=(location.hash||"#aktif").slice(1).split("-")[0];$("#nav").innerHTML=PAGES.map(([k,l])=>`<a href="#${k}" class="${k===h?"on":""}">${l}</a>`).join("")}
+function ladder(s){const pts=[[s.tp2,"TP2 "+(s.tp2_src||""),"tp"],[s.tp1,"TP1","tp"],[s.entry,"Entry","en"],[s.stop,"SL","sl"]];
+ if(s.tp1===s.tp2)pts.shift();const hi=Math.max(...pts.map(p=>p[0])),lo=Math.min(...pts.map(p=>p[0])),sp=hi-lo||1;
+ return `<div class="ladder">${pts.map(p=>`<div class="m ${p[2]}" style="top:${((hi-p[0])/sp)*88}%"><span>${esc(p[1])}</span><b>${num(p[0])}</b></div>`).join("")}</div>`}
+function calc(s){let eq=1000,rk=1;try{eq=+localStorage.getItem("eq")||1000;rk=+localStorage.getItem("rk")||1}catch(e){}
+ const f=(eq,rk)=>{const risk=eq*rk/100,not=risk/(Math.abs(s.entry-s.stop)/s.entry);return `Risiko $${num(risk,2)} → notional $${num(not,0)}, qty ${num(not/s.entry)}, leverage tersirat ${num(not/eq,1)}x`};
+ return `<details><summary>Kalkulator ukuran posisi</summary><div class="row" style="margin-top:6px"><input type="number" value="${eq}" min="1" style="width:100px" aria-label="Ekuitas USD" data-eq="${s.id}"><input type="number" value="${rk}" min="0.1" step="0.1" style="width:70px" aria-label="Risiko persen" data-rk="${s.id}"></div><div class="mut" id="c-${s.id}">${f(eq,rk)}</div></details>`}
+document.addEventListener("input",e=>{const id=e.target.dataset.eq||e.target.dataset.rk;if(!id)return;const s=(D.latest.active||[]).find(x=>x.id===id);if(!s)return;
+ const eq=+document.querySelector(`[data-eq="${id}"]`).value||0,rk=+document.querySelector(`[data-rk="${id}"]`).value||0;if(!eq||!rk)return;
+ try{localStorage.setItem("eq",eq);localStorage.setItem("rk",rk)}catch(_){}
+ const risk=eq*rk/100,not=risk/(Math.abs(s.entry-s.stop)/s.entry);document.getElementById("c-"+id).textContent=`Risiko $${num(risk,2)} → notional $${num(not,0)}, qty ${num(not/s.entry)}, leverage tersirat ${num(not/eq,1)}x`});
+function card(s){const o=s.outcome_state||{};const st=o.status||s.status;
+ return `<div class="card"><h3><span><a href="#koin-${s.symbol}" style="color:inherit">${esc(s.display)}</a> <span class="${cls(s.direction)}">${s.direction}</span></span><span class="chip">${esc(s.grade)} · ${num(s.score,1)}</span></h3>
+ <div class="mut">${esc(s.trigger_label)} · ${esc(s.level_name)}</div>
+ <div style="margin:6px 0"><span class="chip">${esc(st)}</span><span class="chip">RR ${num(s.blended_rr,2)}</span><span class="chip">SL ${num(s.stop_pct,2)}%</span><span class="chip">maks lev ${s.leverage}x</span></div>
+ ${ladder(s)}
+ <div class="mut">Zona entry ${num(s.zone[0])} – ${num(s.zone[1])} · harga saat sinyal ${num(s.price)}</div>
+ <div class="mut">Dibuat ${wib(s.asof)} · berlaku sampai ${wib(s.expires_at)}</div>
+ ${o.r!=null?`<div>R berjalan: <b class="${o.r>=0?"long":"short"}">${num(o.r,2)}</b> <span class="mut">${esc(o.reason||"")}</span></div>`:""}
+ <div style="margin-top:6px">${(s.reasons||[]).map(r=>`<div>${esc(r)}</div>`).join("")}${(s.warnings||[]).map(r=>`<div class="warn">${esc(r)}</div>`).join("")}</div>
+ <details><summary>Rincian skor</summary><table>${(s.score_items||[]).map(i=>`<tr><td>${esc(i.label)}</td><td>${i.pts>0?"+":""}${num(i.pts,1)}</td><td class="mut">${esc(i.note||"")}</td></tr>`).join("")}</table></details>
+ ${calc(s)}</div>`}
+const P={
+aktif(){const a=D.latest.active||[];return `<div class="mut" style="margin-bottom:10px">Entry = order limit di zona; sinyal basi tidak diterbitkan. Tidak ada sinyal juga hasil yang valid.</div>`+(a.length?`<div class="grid">${a.map(card).join("")}</div>`:`<div class="empty">Tidak ada sinyal aktif. Mesin menunggu trigger di tepi range — sabar adalah posisi.</div>`)},
+watch(){const w=D.latest.watch||[];return w.length?`<div class="tw"><table><tr><th>Koin</th><th>Arah</th><th>Jenis</th><th>Skor</th><th>Keterangan</th><th>Kenapa belum jadi sinyal</th></tr>${w.map(x=>`<tr><td><a href="#koin-${x.symbol}">${esc(x.display)}</a></td><td class="${cls(x.direction)}">${x.direction}</td><td>${esc(x.type)}${x.trigger?" · "+esc(x.trigger):""}</td><td>${x.score==null?"-":num(x.score,1)}</td><td style="white-space:normal">${esc(x.text)}</td><td class="mut" style="white-space:normal">${esc((x.why_not||[]).join("; "))}</td></tr>`).join("")}</table></div>`:`<div class="empty">Watchlist kosong.</div>`},
+koin(){const sel=(location.hash.split("-")[1])||(D.latest.symbols[0]||{}).symbol||"BTCUSDT";
+ return `<div class="row"><select id="sym">${D.latest.symbols.map(s=>`<option value="${s.symbol}" ${s.symbol===sel?"selected":""}>${esc(s.display)}</option>`).join("")}</select><button id="t15">15m</button><button id="t1h">1H</button></div><div id="chart"></div><div id="cinfo" class="mut">memuat…</div>`},
+riwayat(){const r=[...D.signals].sort((a,b)=>b.asof.localeCompare(a.asof));return r.length?`<div class="tw"><table><tr><th>Waktu</th><th>Koin</th><th>Arah</th><th>Trigger</th><th>Grade</th><th>Entry</th><th>SL</th><th>TP1</th><th>Status</th><th>R</th><th>Catatan</th></tr>${r.map(x=>`<tr><td>${wib(x.asof)}</td><td>${esc(x.display)}</td><td class="${cls(x.direction)}">${x.direction}</td><td>${esc(x.trigger_label)}</td><td>${x.grade}</td><td>${num(x.entry)}</td><td>${num(x.stop)}</td><td>${num(x.tp1)}</td><td>${esc(x.outcome||x.status)}</td><td class="${(x.r||0)>=0?"long":"short"}">${x.r==null?"-":num(x.r,2)}</td><td class="mut">${x.ambiguous?"ambigu (SL dianggap duluan) ":""}${esc(x.reason||"")}</td></tr>`).join("")}</table></div>`:`<div class="empty">Belum ada riwayat. Ledger bersifat append-only: sinyal tidak pernah diubah atau dihapus.</div>`},
+performa(){const p=D.perf,s=p.stats||{},b=D.bt;const k=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`;
+ const grp=(t,o)=>`<h3>${t}</h3><div class="tw"><table><tr><th>Kelompok</th><th>n</th><th>Win rate</th><th>Rata-rata R</th><th>PF</th><th>Total R</th></tr>${Object.entries(o||{}).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td>${pct(v.win_rate)}</td><td>${num(v.avg_r,2)}</td><td>${num(v.profit_factor,2)}</td><td>${num(v.total_r,1)}</td></tr>`).join("")||`<tr><td colspan="6" class="mut">belum ada data</td></tr>`}</table></div>`;
+ const block=(t,pp)=>{const q=pp.stats||{};return `<h2>${t}</h2><div class="kpi">${k("Trade tertutup",q.n||0)}${k("Win rate",pct(q.win_rate))}${k("Rata-rata R",num(q.avg_r,2))}${k("Profit factor",num(q.profit_factor,2))}${k("Total R",num(q.total_r,1))}${k("Max drawdown R",num(q.max_drawdown_r,1))}${k("CI95 harian (R)",q.daily_ci_low==null?"-":num(q.daily_ci_low,1)+" … "+num(q.daily_ci_high,1))}${k("Status",esc(q.status||"-"))}</div>
+  <div class="mut">Tidak terisi: ${pp.unfilled||0} (kedaluwarsa/dibatalkan/invalid, bukan kerugian) · ambigu 1m: ${pp.ambiguous||0} · hasil dibaca UNVERIFIABLE sampai ≥150 trade dan ≥20 minggu.</div>${grp("Per trigger",pp.by_trigger)}${grp("Per arah",pp.by_direction)}${grp("Per sesi",pp.by_session)}${grp("Per koin",pp.by_symbol)}${grp("Per hasil",pp.by_outcome)}`};
+ let h=block("Forward test (live)",p);
+ if(b){h+=block(`Backtest ${b.days} hari (${b.demo?"DEMO sintetis":"data nyata"})`,b.performance);h+=`<h3>Walk-forward</h3><div class="tw"><table><tr><th>Bagian</th><th>n</th><th>Win rate</th><th>Rata-rata R</th><th>PF</th></tr>${Object.entries(b.walk_forward||{}).map(([k,v])=>`<tr><td>${k}</td><td>${v.n}</td><td>${pct(v.win_rate)}</td><td>${num(v.avg_r,2)}</td><td>${num(v.profit_factor,2)}</td></tr>`).join("")}</table></div>`;
+  if(b.sensitivity)h+=`<h3>Sensitivitas parameter</h3><div class="tw"><table><tr><th>Skenario</th><th>n</th><th>Rata-rata R</th><th>PF</th></tr>${Object.entries(b.sensitivity).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td>${num(v.avg_r,2)}</td><td>${num(v.profit_factor,2)}</td></tr>`).join("")}</table></div>`;
+  h+=`<ul class="mut">${(b.notes||[]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`}
+ return h},
+pasar(){const m=D.latest.market,b=m.btc;return `<div class="kpi"><div><span>Bias BTC</span><b class="${cls(b&&b.direction)}">${b?b.direction:"-"}</b></div><div><span>Regime BTC</span><b>${b?esc(b.regime):"-"}</b></div><div><span>Kotak H4 BTC</span><b>${b&&b.box?num(b.box[0],0)+" – "+num(b.box[1],0):"tidak ada"}</b></div><div><span>Akhir pekan</span><b>${m.weekend?"Ya":"Tidak"}</b></div></div>
+ <div class="card"><b>Catatan BTC</b>${b?b.notes.map(n=>`<div>${esc(n)}</div>`).join(""):""}${(m.no_trade_notes||[]).map(n=>`<div class="warn">${esc(n)}</div>`).join("")}</div>
+ <h3>Koin dengan range H1 terdeteksi (${m.ranging.length})</h3><div>${m.ranging.map(x=>`<span class="chip">${esc(x)}</span>`).join("")||'<span class="mut">tidak ada: pasar tidak sedang sempit</span>'}</div>
+ <h3>Posisi harga terhadap range</h3><div class="tw"><table><tr><th>Koin</th><th>Harga</th><th>ATR H1</th><th>Bias</th><th>Posisi</th></tr>${D.latest.symbols.map(s=>`<tr><td><a href="#koin-${s.symbol}">${esc(s.display)}</a></td><td>${num(s.price)}</td><td>${num(s.atr_pct,2)}%</td><td class="${cls(s.bias)}">${s.bias}</td><td>${s.range_pos==="mid"?'<span class="warn">tengah (no-man\'s land)</span>':esc(s.range_pos||"tanpa range")}</td></tr>`).join("")}</table></div>`},
+status(){const e=D.latest.engine;return `<div class="kpi"><div><span>Run terakhir</span><b style="font-size:15px">${wib(D.latest.generated)}</b></div><div><span>Provider</span><b>${esc(e.provider)}</b></div><div><span>Koin dipindai</span><b>${e.symbols_scanned}/${e.symbols_requested}</b></div><div><span>Durasi</span><b>${e.duration_s}s</b></div><div><span>Sinyal baru</span><b>${e.new_signals}</b></div><div><span>Ditahan gate</span><b>${e.gate_rejected}</b></div><div><span>Ditolak skema</span><b>${e.invalid_rejected}</b></div><div><span>Total ledger</span><b>${e.ledger_total}</b></div><div><span>Integritas ledger</span><b class="${e.ledger_integrity_ok?"long":"short"}">${e.ledger_integrity_ok?"OK":"RUSAK"}</b></div></div>
+ <div class="mut">config hash ${esc(D.latest.config_hash)} ${D.latest.demo?"· MODE DEMO (data sintetis)":""}</div><h3>Provider terpakai</h3>${Object.entries(e.providers_used||{}).map(([k,v])=>`<span class="chip">${esc(k)}: ${v}</span>`).join("")}
+ <h3>Error / peringatan (${e.errors.length})</h3>${e.errors.length?e.errors.map(x=>`<div class="warn">${esc(x)}</div>`).join(""):'<div class="mut">tidak ada</div>'}${e.skipped.length?`<h3>Dilewati</h3>${e.skipped.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}`:""}`}
+};
+async function koinInit(){const sym=$("#sym").value;let tf="15m";const c=await get(`data/charts/${sym}.json`);if(!c){$("#cinfo").textContent="Data chart untuk koin ini belum tersedia.";return}
+ const draw=()=>{if(chart){chart.remove();chart=null}const dark=matchMedia("(prefers-color-scheme:dark)").matches;
+  chart=LightweightCharts.createChart($("#chart"),{layout:{background:{color:"transparent"},textColor:dark?"#8fa097":"#5d6b64"},grid:{vertLines:{color:dark?"#1f2824":"#e6e9e6"},horzLines:{color:dark?"#1f2824":"#e6e9e6"}},timeScale:{timeVisible:true},localization:{timeFormatter:t=>new Date(t*1000).toLocaleString("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",day:"2-digit",month:"short"})}});
+  const se=chart.addCandlestickSeries({upColor:"#3ddc97",downColor:"#ff6b6b",borderVisible:false,wickUpColor:"#3ddc97",wickDownColor:"#ff6b6b"});
+  se.setData((tf==="15m"?c.m15:c.h1).map(r=>({time:r[0],open:r[1],high:r[2],low:r[3],close:r[4]})));
+  const L=(p,t,col,st)=>se.createPriceLine({price:p,color:col,lineWidth:1,lineStyle:st??2,axisLabelVisible:true,title:t});
+  if(c.range_h1){L(c.range_h1.high,"Range H high","#7aa2ff");L(c.range_h1.low,"Range H low","#7aa2ff")}
+  const px=c.m15[c.m15.length-1][4];(c.levels||[]).filter(l=>!l.kind.startsWith("range")&&Math.abs(l.price-px)/px<0.04).slice(0,8).forEach(l=>L(l.price,l.kind,"#8fa097",3));
+  (c.signals||[]).forEach(s=>{L(s.entry,"Entry","#e6ece8",0);L(s.stop,"SL","#ff6b6b",0);L(s.tp1,"TP1","#3ddc97",0);if(s.tp2!==s.tp1)L(s.tp2,"TP2","#3ddc97",0)});chart.timeScale().fitContent()};
+ draw();$("#t15").onclick=()=>{tf="15m";draw()};$("#t1h").onclick=()=>{tf="1h";draw()};
+ $("#sym").onchange=e=>{location.hash="#koin-"+e.target.value};
+ const b=c.bias;$("#cinfo").innerHTML=`<div>Bias <b class="${cls(b.direction)}">${b.direction}</b> (skor ${b.score}) — ${b.notes.map(esc).join("; ")}</div>
+ ${(c.signals||[]).map(s=>`<div class="card" style="margin-top:10px"><b class="${cls(s.direction)}">${s.direction}</b> ${esc(s.trigger_label)} · skor ${num(s.score,1)} (${s.grade})<br>${(s.reasons||[]).map(esc).join("<br>")}</div>`).join("")}
+ ${(c.watch||[]).map(w=>`<div class="mut">• ${esc(w.type)}: ${esc(w.text)} ${(w.why_not||[]).length?"— "+esc(w.why_not.join("; ")):""}</div>`).join("")}
+ ${(c.rejected||[]).length?`<details><summary>Setup dibuang oleh filter risiko</summary>${c.rejected.map(r=>`<div class="mut">${esc(r.direction)} ${esc(r.level)}: ${esc(r.reason)}</div>`).join("")}</details>`:""}`}
+function render(){nav();const h=(location.hash||"#aktif").slice(1).split("-")[0];const f=P[h]||P.aktif;
+ if(chart&&h!=="koin"){chart.remove();chart=null}
+ try{$("#app").innerHTML=f();if(h==="koin")koinInit()}catch(e){$("#app").innerHTML=`<div class="empty">Gagal menampilkan halaman: ${esc(e.message)}</div>`}}
+(async()=>{const [l,s,p,b]=await Promise.all([get("data/latest.json"),get("data/signals.json"),get("data/performance.json"),get("data/backtest.json")]);
+ if(!l){$("#app").innerHTML='<div class="empty">data/latest.json belum ada. Jalankan workflow <b>run-analysis</b> dulu (Actions → Run workflow).</div>';return}
+ D.latest=l;D.signals=s||[];D.perf=p||{stats:{}};D.bt=b;$("#stamp").textContent=`Data ${wib(l.generated)} · ${l.engine.symbols_scanned} koin · provider ${l.engine.provider}${l.demo?" · DEMO":""}`;
+ addEventListener("hashchange",render);render()})();
+</script>
+</body>
+</html>
