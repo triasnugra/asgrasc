@@ -1,0 +1,72 @@
+name: run-backtest
+
+on:
+  schedule:
+    - cron: "20 1 * * *"        # evaluasi/backtest harian
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Panjang replay (hari)"
+        default: "30"
+      step_hours:
+        description: "Jarak titik evaluasi (jam)"
+        default: "2"
+      top:
+        description: "Jumlah koin teratas"
+        default: "12"
+      sensitivity:
+        description: "Jalankan analisis sensitivitas parameter (lebih lama)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: scalp-backtest
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest tests -q
+      - name: Backtest walk-forward
+        env:
+          IN_DAYS: ${{ github.event.inputs.days }}
+          IN_STEP: ${{ github.event.inputs.step_hours }}
+          IN_TOP: ${{ github.event.inputs.top }}
+          IN_SENS: ${{ github.event.inputs.sensitivity }}
+        run: |
+          ARGS="--days ${IN_DAYS:-30} --step-hours ${IN_STEP:-2} --top ${IN_TOP:-12}"
+          if [ "$IN_SENS" = "true" ]; then ARGS="$ARGS --sensitivity"; fi
+          python -m scalp.backtest.run $ARGS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backtest-${{ github.run_number }}
+          path: data/backtest/
+      - name: Commit hasil backtest
+        run: |
+          git config user.name "scalp-engine-bot"
+          git config user.email "scalp-engine-bot@users.noreply.github.com"
+          git add -f data/backtest/summary.json data/backtest/trades.json
+          git diff --cached --quiet && echo "Tidak ada perubahan" && exit 0
+          git commit -m "chore: hasil backtest $(date -u +'%Y-%m-%d') [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+      - name: Publish dashboard
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run run-analysis.yml --ref "${GITHUB_REF_NAME}" -R "${GITHUB_REPOSITORY}"
