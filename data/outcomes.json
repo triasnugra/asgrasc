@@ -2,7 +2,7 @@
  "e34e9e7d055a": {
   "status": "ENTRY",
   "outcome": "",
-  "r": 0.7779,
+  "r": 0.5764,
   "fill_time": "2026-11-30 02:40:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -12,7 +12,7 @@
  "692a026e5f15": {
   "status": "ENTRY",
   "outcome": "",
-  "r": 0.2291,
+  "r": 0.162,
   "fill_time": "2026-11-30 05:07:00+00:00",
   "end_time": null,
   "ambiguous": false,
