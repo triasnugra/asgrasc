@@ -48,5 +48,25 @@
   "ambiguous": false,
   "reason": "SL",
   "filled": true
+ },
+ "9c2ba3e6d11d": {
+  "status": "ARMED",
+  "outcome": "",
+  "r": null,
+  "fill_time": null,
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "",
+  "filled": false
+ },
+ "c03669330841": {
+  "status": "ENTRY",
+  "outcome": "",
+  "r": 0.005,
+  "fill_time": "2026-12-01 20:10:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "posisi berjalan",
+  "filled": true
  }
 }
