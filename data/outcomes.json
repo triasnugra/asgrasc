@@ -128,5 +128,15 @@
   "ambiguous": false,
   "reason": "SL",
   "filled": true
+ },
+ "2bf9167ab4f3": {
+  "status": "TP2",
+  "outcome": "TP2",
+  "r": 1.9576,
+  "fill_time": "2026-12-03 20:11:00+00:00",
+  "end_time": "2026-12-03 21:44:00+00:00",
+  "ambiguous": false,
+  "reason": "",
+  "filled": true
  }
 }
