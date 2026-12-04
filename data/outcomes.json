@@ -158,5 +158,35 @@
   "ambiguous": false,
   "reason": "TP1 tercapai sebelum entry terisi",
   "filled": false
+ },
+ "d49d487c3c5c": {
+  "status": "CANCELED",
+  "outcome": "CANCELED",
+  "r": null,
+  "fill_time": null,
+  "end_time": "2026-12-04 15:25:00+00:00",
+  "ambiguous": false,
+  "reason": "TP1 tercapai sebelum entry terisi",
+  "filled": false
+ },
+ "6df56e85e4d8": {
+  "status": "ENTRY",
+  "outcome": "",
+  "r": 3.1013,
+  "fill_time": "2026-12-04 10:26:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "posisi berjalan",
+  "filled": true
+ },
+ "0780398a292b": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.126,
+  "fill_time": "2026-12-04 10:26:00+00:00",
+  "end_time": "2026-12-04 13:30:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
  }
 }
