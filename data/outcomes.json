@@ -190,13 +190,13 @@
   "filled": true
  },
  "b3ae110b6a79": {
-  "status": "ARMED",
-  "outcome": "",
+  "status": "EXPIRED",
+  "outcome": "EXPIRED",
   "r": null,
   "fill_time": null,
-  "end_time": null,
+  "end_time": "2026-12-05 15:21:00+00:00",
   "ambiguous": false,
-  "reason": "",
+  "reason": "masa berlaku habis sebelum entry terisi",
   "filled": false
  }
 }
