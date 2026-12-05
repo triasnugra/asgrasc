@@ -170,13 +170,13 @@
   "filled": false
  },
  "6df56e85e4d8": {
-  "status": "ENTRY",
-  "outcome": "",
-  "r": 3.1013,
+  "status": "TP2",
+  "outcome": "TP2",
+  "r": 4.8958,
   "fill_time": "2026-12-04 10:26:00+00:00",
-  "end_time": null,
+  "end_time": "2026-12-04 22:25:00+00:00",
   "ambiguous": false,
-  "reason": "posisi berjalan",
+  "reason": "",
   "filled": true
  },
  "0780398a292b": {
