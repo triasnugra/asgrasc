@@ -268,5 +268,25 @@
   "ambiguous": false,
   "reason": "TP1 tercapai sebelum entry terisi",
   "filled": false
+ },
+ "b7c243955603": {
+  "status": "CANCELED",
+  "outcome": "CANCELED",
+  "r": null,
+  "fill_time": null,
+  "end_time": "2026-12-08 14:07:00+00:00",
+  "ambiguous": false,
+  "reason": "TP1 tercapai sebelum entry terisi",
+  "filled": false
+ },
+ "89ef34a17037": {
+  "status": "TP2",
+  "outcome": "TP2",
+  "r": 1.5865,
+  "fill_time": "2026-12-08 12:11:00+00:00",
+  "end_time": "2026-12-08 14:00:00+00:00",
+  "ambiguous": false,
+  "reason": "",
+  "filled": true
  }
 }
