@@ -230,13 +230,13 @@
   "filled": false
  },
  "39e539654d82": {
-  "status": "ENTRY",
-  "outcome": "",
-  "r": -0.6295,
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
   "fill_time": "2026-12-07 18:16:00+00:00",
-  "end_time": null,
+  "end_time": "2026-12-08 05:52:00+00:00",
   "ambiguous": false,
-  "reason": "posisi berjalan",
+  "reason": "SL",
   "filled": true
  },
  "7d3d8c85ef73": {
