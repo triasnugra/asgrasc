@@ -218,5 +218,55 @@
   "ambiguous": false,
   "reason": "TP1 tercapai sebelum entry terisi",
   "filled": false
+ },
+ "9161d023ccbc": {
+  "status": "CANCELED",
+  "outcome": "CANCELED",
+  "r": null,
+  "fill_time": null,
+  "end_time": "2026-12-07 17:26:00+00:00",
+  "ambiguous": false,
+  "reason": "TP1 tercapai sebelum entry terisi",
+  "filled": false
+ },
+ "39e539654d82": {
+  "status": "ENTRY",
+  "outcome": "",
+  "r": -0.6295,
+  "fill_time": "2026-12-07 18:16:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "posisi berjalan",
+  "filled": true
+ },
+ "7d3d8c85ef73": {
+  "status": "EXPIRED",
+  "outcome": "EXPIRED",
+  "r": null,
+  "fill_time": null,
+  "end_time": "2026-12-07 22:22:00+00:00",
+  "ambiguous": false,
+  "reason": "masa berlaku habis sebelum entry terisi",
+  "filled": false
+ },
+ "c6276dd2bc70": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.0667,
+  "fill_time": "2026-12-07 18:07:00+00:00",
+  "end_time": "2026-12-07 18:38:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "03dda61c8df4": {
+  "status": "CANCELED",
+  "outcome": "CANCELED",
+  "r": null,
+  "fill_time": null,
+  "end_time": "2026-12-07 16:22:00+00:00",
+  "ambiguous": false,
+  "reason": "TP1 tercapai sebelum entry terisi",
+  "filled": false
  }
 }
