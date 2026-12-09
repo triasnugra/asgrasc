@@ -338,5 +338,25 @@
   "ambiguous": false,
   "reason": "SL",
   "filled": true
+ },
+ "4a89f1e73a51": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-09 04:12:00+00:00",
+  "end_time": "2026-12-09 10:22:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "5d40497bac2a": {
+  "status": "EXPIRED",
+  "outcome": "EXPIRED",
+  "r": null,
+  "fill_time": null,
+  "end_time": "2026-12-09 08:38:00+00:00",
+  "ambiguous": false,
+  "reason": "masa berlaku habis sebelum entry terisi",
+  "filled": false
  }
 }
