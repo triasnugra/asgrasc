@@ -288,5 +288,55 @@
   "ambiguous": false,
   "reason": "",
   "filled": true
+ },
+ "4873f92b851e": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-08 17:01:00+00:00",
+  "end_time": "2026-12-08 17:29:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "09f215b15a55": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-08 17:33:00+00:00",
+  "end_time": "2026-12-08 19:15:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "314a511e20ea": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-08 17:01:00+00:00",
+  "end_time": "2026-12-09 00:20:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "0abd209711e7": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-08 17:29:00+00:00",
+  "end_time": "2026-12-08 18:03:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "199591e0e221": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.1039,
+  "fill_time": "2026-12-08 17:01:00+00:00",
+  "end_time": "2026-12-08 18:00:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
  }
 }
