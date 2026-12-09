@@ -358,5 +358,25 @@
   "ambiguous": false,
   "reason": "masa berlaku habis sebelum entry terisi",
   "filled": false
+ },
+ "512a07d63cb3": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.137,
+  "fill_time": "2026-12-09 13:08:00+00:00",
+  "end_time": "2026-12-09 13:45:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "7ac93a23012f": {
+  "status": "ENTRY",
+  "outcome": "",
+  "r": 0.2791,
+  "fill_time": "2026-12-09 13:26:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "posisi berjalan",
+  "filled": true
  }
 }
