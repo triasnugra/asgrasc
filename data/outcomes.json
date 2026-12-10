@@ -372,7 +372,7 @@
  "7ac93a23012f": {
   "status": "ENTRY",
   "outcome": "",
-  "r": 0.0196,
+  "r": 0.0566,
   "fill_time": "2026-12-09 13:26:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -425,6 +425,26 @@
   "r": -1.14,
   "fill_time": "2026-12-10 05:57:00+00:00",
   "end_time": "2026-12-10 15:30:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "a1661c33be9e": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-10 15:35:00+00:00",
+  "end_time": "2026-12-10 20:52:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "aada9de51740": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-10 15:35:00+00:00",
+  "end_time": "2026-12-10 18:24:00+00:00",
   "ambiguous": false,
   "reason": "SL",
   "filled": true
