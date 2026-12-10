@@ -372,7 +372,7 @@
  "7ac93a23012f": {
   "status": "ENTRY",
   "outcome": "",
-  "r": 0.3532,
+  "r": 0.0196,
   "fill_time": "2026-12-09 13:26:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -385,6 +385,46 @@
   "r": -1.14,
   "fill_time": "2026-12-09 19:00:00+00:00",
   "end_time": "2026-12-09 19:05:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "77ab560aca95": {
+  "status": "EXPIRED",
+  "outcome": "EXPIRED",
+  "r": null,
+  "fill_time": null,
+  "end_time": "2026-12-10 11:57:00+00:00",
+  "ambiguous": false,
+  "reason": "masa berlaku habis sebelum entry terisi",
+  "filled": false
+ },
+ "9c3367661d61": {
+  "status": "CANCELED",
+  "outcome": "CANCELED",
+  "r": null,
+  "fill_time": null,
+  "end_time": "2026-12-10 06:56:00+00:00",
+  "ambiguous": false,
+  "reason": "TP1 tercapai sebelum entry terisi",
+  "filled": false
+ },
+ "78152a1d5ee4": {
+  "status": "CANCELED",
+  "outcome": "CANCELED",
+  "r": null,
+  "fill_time": null,
+  "end_time": "2026-12-10 07:26:00+00:00",
+  "ambiguous": false,
+  "reason": "TP1 tercapai sebelum entry terisi",
+  "filled": false
+ },
+ "e4ffa4db5686": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-10 05:57:00+00:00",
+  "end_time": "2026-12-10 15:30:00+00:00",
   "ambiguous": false,
   "reason": "SL",
   "filled": true
