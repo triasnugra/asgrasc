@@ -372,11 +372,21 @@
  "7ac93a23012f": {
   "status": "ENTRY",
   "outcome": "",
-  "r": 0.2791,
+  "r": 0.3532,
   "fill_time": "2026-12-09 13:26:00+00:00",
   "end_time": null,
   "ambiguous": false,
   "reason": "posisi berjalan",
+  "filled": true
+ },
+ "ce5ce1e5482e": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-09 19:00:00+00:00",
+  "end_time": "2026-12-09 19:05:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
   "filled": true
  }
 }
