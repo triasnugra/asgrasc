@@ -370,13 +370,13 @@
   "filled": true
  },
  "7ac93a23012f": {
-  "status": "ENTRY",
-  "outcome": "",
-  "r": 0.0566,
+  "status": "TIMEOUT",
+  "outcome": "TIMEOUT",
+  "r": -0.4994,
   "fill_time": "2026-12-09 13:26:00+00:00",
-  "end_time": null,
+  "end_time": "2026-12-11 01:26:00+00:00",
   "ambiguous": false,
-  "reason": "posisi berjalan",
+  "reason": "",
   "filled": true
  },
  "ce5ce1e5482e": {
