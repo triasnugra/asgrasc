@@ -548,5 +548,25 @@
   "ambiguous": false,
   "reason": "TP1 tercapai sebelum entry terisi",
   "filled": false
+ },
+ "97d6d8992930": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.0996,
+  "fill_time": "2026-12-15 12:13:00+00:00",
+  "end_time": "2026-12-15 12:33:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "7cd70d0322f0": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-15 12:29:00+00:00",
+  "end_time": "2026-12-15 12:33:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
  }
 }
