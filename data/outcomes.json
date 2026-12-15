@@ -500,23 +500,23 @@
   "filled": false
  },
  "34892e725c3b": {
-  "status": "ENTRY",
-  "outcome": "",
-  "r": 0.6393,
+  "status": "TP2",
+  "outcome": "TP2",
+  "r": 2.7644,
   "fill_time": "2026-12-14 15:02:00+00:00",
-  "end_time": null,
+  "end_time": "2026-12-14 22:33:00+00:00",
   "ambiguous": false,
-  "reason": "posisi berjalan",
+  "reason": "",
   "filled": true
  },
  "0ed9c50e19c2": {
-  "status": "ENTRY",
-  "outcome": "",
-  "r": 0.5054,
+  "status": "TP2",
+  "outcome": "TP2",
+  "r": 1.9064,
   "fill_time": "2026-12-14 15:02:00+00:00",
-  "end_time": null,
+  "end_time": "2026-12-14 20:59:00+00:00",
   "ambiguous": false,
-  "reason": "posisi berjalan",
+  "reason": "",
   "filled": true
  },
  "5150a6b35c93": {
@@ -528,5 +528,25 @@
   "ambiguous": false,
   "reason": "SL",
   "filled": true
+ },
+ "410b7af7285f": {
+  "status": "CANCELED",
+  "outcome": "CANCELED",
+  "r": null,
+  "fill_time": null,
+  "end_time": "2026-12-14 20:18:00+00:00",
+  "ambiguous": false,
+  "reason": "TP1 tercapai sebelum entry terisi",
+  "filled": false
+ },
+ "d7f3776e56d2": {
+  "status": "CANCELED",
+  "outcome": "CANCELED",
+  "r": null,
+  "fill_time": null,
+  "end_time": "2026-12-14 16:34:00+00:00",
+  "ambiguous": false,
+  "reason": "TP1 tercapai sebelum entry terisi",
+  "filled": false
  }
 }
