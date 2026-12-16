@@ -568,5 +568,35 @@
   "ambiguous": false,
   "reason": "SL",
   "filled": true
+ },
+ "1c83c0bb6589": {
+  "status": "EXPIRED",
+  "outcome": "EXPIRED",
+  "r": null,
+  "fill_time": null,
+  "end_time": "2026-12-16 02:33:00+00:00",
+  "ambiguous": false,
+  "reason": "masa berlaku habis sebelum entry terisi",
+  "filled": false
+ },
+ "a89cec44585a": {
+  "status": "EXPIRED",
+  "outcome": "EXPIRED",
+  "r": null,
+  "fill_time": null,
+  "end_time": "2026-12-16 02:33:00+00:00",
+  "ambiguous": false,
+  "reason": "masa berlaku habis sebelum entry terisi",
+  "filled": false
+ },
+ "152fc7c810e0": {
+  "status": "ENTRY",
+  "outcome": "",
+  "r": -0.0672,
+  "fill_time": "2026-12-15 20:33:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "posisi berjalan",
+  "filled": true
  }
 }
