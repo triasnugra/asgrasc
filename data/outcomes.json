@@ -590,13 +590,33 @@
   "filled": false
  },
  "152fc7c810e0": {
-  "status": "ENTRY",
+  "status": "TP1",
   "outcome": "",
-  "r": 0.5193,
+  "r": 2.0776,
   "fill_time": "2026-12-15 20:33:00+00:00",
   "end_time": null,
   "ambiguous": false,
-  "reason": "posisi berjalan",
+  "reason": "TP1 tercapai, sisa berjalan",
   "filled": true
+ },
+ "1ae6b809de9d": {
+  "status": "ARMED",
+  "outcome": "",
+  "r": null,
+  "fill_time": null,
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "",
+  "filled": false
+ },
+ "167b61fcbc6b": {
+  "status": "ARMED",
+  "outcome": "",
+  "r": null,
+  "fill_time": null,
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "",
+  "filled": false
  }
 }
