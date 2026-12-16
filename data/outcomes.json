@@ -590,33 +590,33 @@
   "filled": false
  },
  "152fc7c810e0": {
-  "status": "TP1",
-  "outcome": "",
-  "r": 2.0776,
+  "status": "TP2",
+  "outcome": "TP2",
+  "r": 2.4513,
   "fill_time": "2026-12-15 20:33:00+00:00",
-  "end_time": null,
+  "end_time": "2026-12-16 18:15:00+00:00",
   "ambiguous": false,
-  "reason": "TP1 tercapai, sisa berjalan",
+  "reason": "",
   "filled": true
  },
  "1ae6b809de9d": {
-  "status": "ARMED",
-  "outcome": "",
+  "status": "EXPIRED",
+  "outcome": "EXPIRED",
   "r": null,
   "fill_time": null,
-  "end_time": null,
+  "end_time": "2026-12-16 18:40:00+00:00",
   "ambiguous": false,
-  "reason": "",
+  "reason": "masa berlaku habis sebelum entry terisi",
   "filled": false
  },
  "167b61fcbc6b": {
-  "status": "ARMED",
-  "outcome": "",
+  "status": "CANCELED",
+  "outcome": "CANCELED",
   "r": null,
   "fill_time": null,
-  "end_time": null,
+  "end_time": "2026-12-16 16:36:00+00:00",
   "ambiguous": false,
-  "reason": "",
+  "reason": "TP1 tercapai sebelum entry terisi",
   "filled": false
  }
 }
