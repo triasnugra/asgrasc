@@ -638,5 +638,35 @@
   "ambiguous": false,
   "reason": "SL",
   "filled": true
+ },
+ "ef6fcf068b7a": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.0749,
+  "fill_time": "2026-12-17 16:48:00+00:00",
+  "end_time": "2026-12-17 16:54:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "627c92e9e98c": {
+  "status": "ARMED",
+  "outcome": "",
+  "r": null,
+  "fill_time": null,
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "",
+  "filled": false
+ },
+ "f8e943b30567": {
+  "status": "ARMED",
+  "outcome": "",
+  "r": null,
+  "fill_time": null,
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "",
+  "filled": false
  }
 }
