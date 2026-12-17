@@ -628,5 +628,15 @@
   "ambiguous": false,
   "reason": "SL",
   "filled": true
+ },
+ "3020bf4adc5c": {
+  "status": "ENTRY",
+  "outcome": "",
+  "r": -0.3328,
+  "fill_time": "2026-12-17 04:06:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "posisi berjalan",
+  "filled": true
  }
 }
