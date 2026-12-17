@@ -630,13 +630,13 @@
   "filled": true
  },
  "3020bf4adc5c": {
-  "status": "ENTRY",
-  "outcome": "",
-  "r": -0.2662,
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
   "fill_time": "2026-12-17 04:06:00+00:00",
-  "end_time": null,
+  "end_time": "2026-12-17 10:30:00+00:00",
   "ambiguous": false,
-  "reason": "posisi berjalan",
+  "reason": "SL",
   "filled": true
  }
 }
