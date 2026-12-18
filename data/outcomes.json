@@ -650,23 +650,23 @@
   "filled": true
  },
  "627c92e9e98c": {
-  "status": "ARMED",
-  "outcome": "",
-  "r": null,
-  "fill_time": null,
-  "end_time": null,
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-17 21:11:00+00:00",
+  "end_time": "2026-12-17 21:24:00+00:00",
   "ambiguous": false,
-  "reason": "",
-  "filled": false
+  "reason": "SL",
+  "filled": true
  },
  "f8e943b30567": {
-  "status": "ARMED",
-  "outcome": "",
+  "status": "CANCELED",
+  "outcome": "CANCELED",
   "r": null,
   "fill_time": null,
-  "end_time": null,
+  "end_time": "2026-12-17 21:05:00+00:00",
   "ambiguous": false,
-  "reason": "",
+  "reason": "TP1 tercapai sebelum entry terisi",
   "filled": false
  }
 }
