@@ -670,13 +670,13 @@
   "filled": false
  },
  "9c75d14fdc28": {
-  "status": "ENTRY",
-  "outcome": "",
-  "r": -0.6099,
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
   "fill_time": "2026-12-18 07:08:00+00:00",
-  "end_time": null,
+  "end_time": "2026-12-18 14:44:00+00:00",
   "ambiguous": false,
-  "reason": "posisi berjalan",
+  "reason": "SL",
   "filled": true
  }
 }
