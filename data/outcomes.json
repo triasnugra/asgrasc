@@ -678,5 +678,15 @@
   "ambiguous": false,
   "reason": "SL",
   "filled": true
+ },
+ "0ea63c2a3ce0": {
+  "status": "CANCELED",
+  "outcome": "CANCELED",
+  "r": null,
+  "fill_time": null,
+  "end_time": "2026-12-18 19:31:00+00:00",
+  "ambiguous": false,
+  "reason": "TP1 tercapai sebelum entry terisi",
+  "filled": false
  }
 }
