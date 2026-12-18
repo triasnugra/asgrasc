@@ -668,5 +668,15 @@
   "ambiguous": false,
   "reason": "TP1 tercapai sebelum entry terisi",
   "filled": false
+ },
+ "9c75d14fdc28": {
+  "status": "ENTRY",
+  "outcome": "",
+  "r": -0.6099,
+  "fill_time": "2026-12-18 07:08:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "posisi berjalan",
+  "filled": true
  }
 }
