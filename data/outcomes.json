@@ -710,13 +710,13 @@
   "filled": false
  },
  "af05095355d7": {
-  "status": "ARMED",
-  "outcome": "",
+  "status": "EXPIRED",
+  "outcome": "EXPIRED",
   "r": null,
   "fill_time": null,
-  "end_time": null,
+  "end_time": "2026-12-19 11:57:00+00:00",
   "ambiguous": false,
-  "reason": "",
+  "reason": "masa berlaku habis sebelum entry terisi",
   "filled": false
  },
  "2feae7e09382": {
@@ -727,6 +727,26 @@
   "end_time": "2026-12-19 10:50:00+00:00",
   "ambiguous": false,
   "reason": "SL",
+  "filled": true
+ },
+ "1e75a89e0a7c": {
+  "status": "ENTRY",
+  "outcome": "",
+  "r": 1.3831,
+  "fill_time": "2026-12-19 11:50:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "posisi berjalan",
+  "filled": true
+ },
+ "4117ef962c68": {
+  "status": "TP2",
+  "outcome": "TP2",
+  "r": 1.855,
+  "fill_time": "2026-12-19 11:57:00+00:00",
+  "end_time": "2026-12-19 12:27:00+00:00",
+  "ambiguous": false,
+  "reason": "",
   "filled": true
  }
 }
