@@ -700,13 +700,13 @@
   "filled": false
  },
  "8fff767858db": {
-  "status": "ARMED",
-  "outcome": "",
+  "status": "CANCELED",
+  "outcome": "CANCELED",
   "r": null,
   "fill_time": null,
-  "end_time": null,
+  "end_time": "2026-12-19 01:29:00+00:00",
   "ambiguous": false,
-  "reason": "",
+  "reason": "TP1 tercapai sebelum entry terisi",
   "filled": false
  }
 }
