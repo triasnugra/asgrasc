@@ -732,7 +732,7 @@
  "1e75a89e0a7c": {
   "status": "ENTRY",
   "outcome": "",
-  "r": 1.3831,
+  "r": 0.9414,
   "fill_time": "2026-12-19 11:50:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -747,6 +747,16 @@
   "end_time": "2026-12-19 12:27:00+00:00",
   "ambiguous": false,
   "reason": "",
+  "filled": true
+ },
+ "3e6b505575d0": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-19 16:43:00+00:00",
+  "end_time": "2026-12-19 17:30:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
   "filled": true
  }
 }
