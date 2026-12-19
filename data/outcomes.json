@@ -718,5 +718,15 @@
   "ambiguous": false,
   "reason": "",
   "filled": false
+ },
+ "2feae7e09382": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.0411,
+  "fill_time": "2026-12-19 06:38:00+00:00",
+  "end_time": "2026-12-19 10:50:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
  }
 }
