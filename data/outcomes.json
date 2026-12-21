@@ -762,7 +762,7 @@
  "6051ee14826a": {
   "status": "ENTRY",
   "outcome": "",
-  "r": 0.2493,
+  "r": -0.1045,
   "fill_time": "2026-12-21 00:30:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -792,7 +792,7 @@
  "3fa268ee3a59": {
   "status": "ENTRY",
   "outcome": "",
-  "r": -0.3051,
+  "r": 0.0586,
   "fill_time": "2026-12-21 00:34:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -807,6 +807,26 @@
   "end_time": "2026-12-21 01:02:00+00:00",
   "ambiguous": false,
   "reason": "SL",
+  "filled": true
+ },
+ "bf568aeb0652": {
+  "status": "ARMED",
+  "outcome": "",
+  "r": null,
+  "fill_time": null,
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "",
+  "filled": false
+ },
+ "e46014002c7d": {
+  "status": "ENTRY",
+  "outcome": "",
+  "r": -0.8149,
+  "fill_time": "2026-12-21 06:10:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "posisi berjalan",
   "filled": true
  }
 }
