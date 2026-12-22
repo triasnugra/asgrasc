@@ -852,7 +852,7 @@
  "f2578d182a58": {
   "status": "ENTRY",
   "outcome": "",
-  "r": -0.5039,
+  "r": -0.396,
   "fill_time": "2026-12-22 03:34:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -875,6 +875,16 @@
   "r": -1.14,
   "fill_time": "2026-12-22 08:37:00+00:00",
   "end_time": "2026-12-22 10:36:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "4f9b26c12a2b": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.0441,
+  "fill_time": "2026-12-22 12:46:00+00:00",
+  "end_time": "2026-12-22 12:48:00+00:00",
   "ambiguous": false,
   "reason": "SL",
   "filled": true
