@@ -830,13 +830,23 @@
   "filled": true
  },
  "6bf2b2d61b2c": {
-  "status": "ENTRY",
-  "outcome": "",
-  "r": -0.7065,
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
   "fill_time": "2026-12-21 15:35:00+00:00",
-  "end_time": null,
+  "end_time": "2026-12-22 02:25:00+00:00",
   "ambiguous": false,
-  "reason": "posisi berjalan",
+  "reason": "SL",
+  "filled": true
+ },
+ "0f75f8ae43e3": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-22 02:22:00+00:00",
+  "end_time": "2026-12-22 03:12:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
   "filled": true
  }
 }
