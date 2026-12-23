@@ -912,7 +912,7 @@
  "3fb9a691a0d9": {
   "status": "TP1",
   "outcome": "",
-  "r": 1.1564,
+  "r": 1.3231,
   "fill_time": "2026-12-22 22:49:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -942,7 +942,7 @@
  "e8fc74af999d": {
   "status": "ENTRY",
   "outcome": "",
-  "r": -0.0272,
+  "r": -0.2365,
   "fill_time": "2026-12-23 03:09:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -960,13 +960,13 @@
   "filled": false
  },
  "f93166e2af55": {
-  "status": "ENTRY",
-  "outcome": "",
-  "r": 0.326,
+  "status": "TP1_BE",
+  "outcome": "TP1_BE",
+  "r": 0.6264,
   "fill_time": "2026-12-23 03:09:00+00:00",
-  "end_time": null,
+  "end_time": "2026-12-23 14:19:00+00:00",
   "ambiguous": false,
-  "reason": "posisi berjalan",
+  "reason": "",
   "filled": true
  },
  "dc946164563d": {
