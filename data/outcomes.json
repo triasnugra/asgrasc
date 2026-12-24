@@ -1038,5 +1038,55 @@
   "ambiguous": false,
   "reason": "",
   "filled": true
+ },
+ "c49b7217dbc4": {
+  "status": "ENTRY",
+  "outcome": "",
+  "r": -0.2748,
+  "fill_time": "2026-12-24 16:45:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "posisi berjalan",
+  "filled": true
+ },
+ "6ae9bab6396f": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-24 17:32:00+00:00",
+  "end_time": "2026-12-24 18:17:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "77c71f4bf80e": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-24 18:23:00+00:00",
+  "end_time": "2026-12-24 18:46:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "49de02a97a60": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-24 16:45:00+00:00",
+  "end_time": "2026-12-24 18:18:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "dc33513b3b00": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-24 17:32:00+00:00",
+  "end_time": "2026-12-24 18:17:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
  }
 }
