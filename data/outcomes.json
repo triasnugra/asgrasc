@@ -912,7 +912,7 @@
  "3fb9a691a0d9": {
   "status": "TP1",
   "outcome": "",
-  "r": 1.0675,
+  "r": 0.9615,
   "fill_time": "2026-12-22 22:49:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -942,7 +942,7 @@
  "e8fc74af999d": {
   "status": "ENTRY",
   "outcome": "",
-  "r": -0.0105,
+  "r": 0.1151,
   "fill_time": "2026-12-23 03:09:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -990,13 +990,13 @@
   "filled": false
  },
  "03d64f213d2d": {
-  "status": "ARMED",
-  "outcome": "",
+  "status": "EXPIRED",
+  "outcome": "EXPIRED",
   "r": null,
   "fill_time": null,
-  "end_time": null,
+  "end_time": "2026-12-23 23:19:00+00:00",
   "ambiguous": false,
-  "reason": "",
+  "reason": "masa berlaku habis sebelum entry terisi",
   "filled": false
  },
  "d18f92ece4fa": {
@@ -1008,5 +1008,25 @@
   "ambiguous": false,
   "reason": "TP1 tercapai sebelum entry terisi",
   "filled": false
+ },
+ "cf7ac25f1c1a": {
+  "status": "ENTRY",
+  "outcome": "",
+  "r": -0.4952,
+  "fill_time": "2026-12-23 22:45:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "posisi berjalan",
+  "filled": true
+ },
+ "6472a06f7618": {
+  "status": "TP1",
+  "outcome": "",
+  "r": 1.2238,
+  "fill_time": "2026-12-23 22:49:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "TP1 tercapai, sisa berjalan",
+  "filled": true
  }
 }
