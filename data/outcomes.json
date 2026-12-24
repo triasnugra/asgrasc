@@ -940,13 +940,13 @@
   "filled": true
  },
  "e8fc74af999d": {
-  "status": "ENTRY",
-  "outcome": "",
-  "r": 1.1699,
+  "status": "TP2",
+  "outcome": "TP2",
+  "r": 1.7433,
   "fill_time": "2026-12-23 03:09:00+00:00",
-  "end_time": null,
+  "end_time": "2026-12-24 15:08:00+00:00",
   "ambiguous": false,
-  "reason": "posisi berjalan",
+  "reason": "",
   "filled": true
  },
  "6c3a667eb5eb": {
@@ -1025,6 +1025,16 @@
   "r": 1.996,
   "fill_time": "2026-12-23 22:49:00+00:00",
   "end_time": "2026-12-24 06:10:00+00:00",
+  "ambiguous": false,
+  "reason": "",
+  "filled": true
+ },
+ "3f850569c576": {
+  "status": "TP2",
+  "outcome": "TP2",
+  "r": 1.6808,
+  "fill_time": "2026-12-24 09:42:00+00:00",
+  "end_time": "2026-12-24 14:50:00+00:00",
   "ambiguous": false,
   "reason": "",
   "filled": true
