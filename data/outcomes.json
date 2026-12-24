@@ -910,13 +910,13 @@
   "filled": false
  },
  "3fb9a691a0d9": {
-  "status": "TP1",
-  "outcome": "",
-  "r": 0.7036,
+  "status": "TP1_BE",
+  "outcome": "TP1_BE",
+  "r": 0.6412,
   "fill_time": "2026-12-22 22:49:00+00:00",
-  "end_time": null,
+  "end_time": "2026-12-24 07:37:00+00:00",
   "ambiguous": false,
-  "reason": "TP1 tercapai, sisa berjalan",
+  "reason": "",
   "filled": true
  },
  "4632421f66c0": {
@@ -942,7 +942,7 @@
  "e8fc74af999d": {
   "status": "ENTRY",
   "outcome": "",
-  "r": 0.542,
+  "r": 1.1699,
   "fill_time": "2026-12-23 03:09:00+00:00",
   "end_time": null,
   "ambiguous": false,
