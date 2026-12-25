@@ -1042,7 +1042,7 @@
  "c49b7217dbc4": {
   "status": "ENTRY",
   "outcome": "",
-  "r": -0.2748,
+  "r": -0.3794,
   "fill_time": "2026-12-24 16:45:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -1088,5 +1088,15 @@
   "ambiguous": false,
   "reason": "SL",
   "filled": true
+ },
+ "896dee97a036": {
+  "status": "CANCELED",
+  "outcome": "CANCELED",
+  "r": null,
+  "fill_time": null,
+  "end_time": "2026-12-24 22:22:00+00:00",
+  "ambiguous": false,
+  "reason": "TP1 tercapai sebelum entry terisi",
+  "filled": false
  }
 }
