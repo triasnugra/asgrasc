@@ -1042,7 +1042,7 @@
  "c49b7217dbc4": {
   "status": "ENTRY",
   "outcome": "",
-  "r": -0.2748,
+  "r": -0.3794,
   "fill_time": "2026-12-24 16:45:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -1117,6 +1117,16 @@
   "end_time": "2026-12-25 06:01:00+00:00",
   "ambiguous": false,
   "reason": "TP1 tercapai sebelum entry terisi",
+  "filled": false
+ },
+ "a8357a3c5b25": {
+  "status": "ARMED",
+  "outcome": "",
+  "r": null,
+  "fill_time": null,
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "",
   "filled": false
  }
 }
