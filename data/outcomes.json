@@ -1040,13 +1040,13 @@
   "filled": true
  },
  "c49b7217dbc4": {
-  "status": "ENTRY",
-  "outcome": "",
-  "r": -0.2399,
+  "status": "TIMEOUT",
+  "outcome": "TIMEOUT",
+  "r": -0.3097,
   "fill_time": "2026-12-24 16:45:00+00:00",
-  "end_time": null,
+  "end_time": "2026-12-26 04:45:00+00:00",
   "ambiguous": false,
-  "reason": "posisi berjalan",
+  "reason": "",
   "filled": true
  },
  "6ae9bab6396f": {
@@ -1150,23 +1150,23 @@
   "filled": false
  },
  "656c1f8c0d81": {
-  "status": "ENTRY",
-  "outcome": "",
-  "r": -0.2372,
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.0794,
   "fill_time": "2026-12-25 13:12:00+00:00",
-  "end_time": null,
+  "end_time": "2026-12-26 02:52:00+00:00",
   "ambiguous": false,
-  "reason": "posisi berjalan",
+  "reason": "SL",
   "filled": true
  },
  "25295e62f08c": {
-  "status": "TP1",
-  "outcome": "",
-  "r": 1.1418,
+  "status": "TP1_BE",
+  "outcome": "TP1_BE",
+  "r": 0.6284,
   "fill_time": "2026-12-25 16:00:00+00:00",
-  "end_time": null,
+  "end_time": "2026-12-26 02:52:00+00:00",
   "ambiguous": false,
-  "reason": "TP1 tercapai, sisa berjalan",
+  "reason": "",
   "filled": true
  }
 }
