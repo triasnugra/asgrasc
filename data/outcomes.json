@@ -1042,7 +1042,7 @@
  "c49b7217dbc4": {
   "status": "ENTRY",
   "outcome": "",
-  "r": -0.205,
+  "r": -0.2399,
   "fill_time": "2026-12-24 16:45:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -1152,7 +1152,7 @@
  "656c1f8c0d81": {
   "status": "ENTRY",
   "outcome": "",
-  "r": -0.7429,
+  "r": -0.2372,
   "fill_time": "2026-12-25 13:12:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -1160,13 +1160,13 @@
   "filled": true
  },
  "25295e62f08c": {
-  "status": "ENTRY",
+  "status": "TP1",
   "outcome": "",
-  "r": -0.1469,
+  "r": 1.1418,
   "fill_time": "2026-12-25 16:00:00+00:00",
   "end_time": null,
   "ambiguous": false,
-  "reason": "posisi berjalan",
+  "reason": "TP1 tercapai, sisa berjalan",
   "filled": true
  }
 }
