@@ -1168,5 +1168,25 @@
   "ambiguous": false,
   "reason": "",
   "filled": true
+ },
+ "4ea1670217bb": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.1388,
+  "fill_time": "2026-12-28 01:14:00+00:00",
+  "end_time": "2026-12-28 02:46:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "42965c943922": {
+  "status": "TP1_BE",
+  "outcome": "TP1_BE",
+  "r": 0.6143,
+  "fill_time": "2026-12-28 00:51:00+00:00",
+  "end_time": "2026-12-28 01:35:00+00:00",
+  "ambiguous": false,
+  "reason": "",
+  "filled": true
  }
 }
