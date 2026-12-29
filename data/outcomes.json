@@ -1238,5 +1238,35 @@
   "ambiguous": false,
   "reason": "SL",
   "filled": true
+ },
+ "2f4af6c4e8da": {
+  "status": "TP2",
+  "outcome": "TP2",
+  "r": 1.814,
+  "fill_time": "2026-12-29 02:05:00+00:00",
+  "end_time": "2026-12-29 03:36:00+00:00",
+  "ambiguous": false,
+  "reason": "",
+  "filled": true
+ },
+ "e8805cd2d424": {
+  "status": "ENTRY",
+  "outcome": "",
+  "r": 0.4139,
+  "fill_time": "2026-12-29 02:05:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "posisi berjalan",
+  "filled": true
+ },
+ "436bf392f630": {
+  "status": "ENTRY",
+  "outcome": "",
+  "r": -0.4857,
+  "fill_time": "2026-12-29 04:00:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "posisi berjalan",
+  "filled": true
  }
 }
