@@ -1252,7 +1252,7 @@
  "e8805cd2d424": {
   "status": "ENTRY",
   "outcome": "",
-  "r": 0.4139,
+  "r": -0.1626,
   "fill_time": "2026-12-29 02:05:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -1262,7 +1262,7 @@
  "436bf392f630": {
   "status": "ENTRY",
   "outcome": "",
-  "r": -0.4857,
+  "r": -0.6962,
   "fill_time": "2026-12-29 04:00:00+00:00",
   "end_time": null,
   "ambiguous": false,
