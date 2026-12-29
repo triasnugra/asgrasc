@@ -1228,5 +1228,15 @@
   "ambiguous": false,
   "reason": "SL",
   "filled": true
+ },
+ "5a323bada70e": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-28 20:02:00+00:00",
+  "end_time": "2026-12-28 23:32:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
  }
 }
