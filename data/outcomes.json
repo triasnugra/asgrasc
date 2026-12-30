@@ -1292,8 +1292,18 @@
  "4a8bb15070b1": {
   "status": "ENTRY",
   "outcome": "",
-  "r": 0.2822,
+  "r": 0.4345,
   "fill_time": "2026-12-29 22:27:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "posisi berjalan",
+  "filled": true
+ },
+ "1748cfedc1fb": {
+  "status": "ENTRY",
+  "outcome": "",
+  "r": -0.235,
+  "fill_time": "2026-12-29 22:57:00+00:00",
   "end_time": null,
   "ambiguous": false,
   "reason": "posisi berjalan",
