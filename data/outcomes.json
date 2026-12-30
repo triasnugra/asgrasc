@@ -1292,7 +1292,7 @@
  "4a8bb15070b1": {
   "status": "ENTRY",
   "outcome": "",
-  "r": -0.1748,
+  "r": -0.4795,
   "fill_time": "2026-12-29 22:27:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -1307,6 +1307,26 @@
   "end_time": "2026-12-30 05:07:00+00:00",
   "ambiguous": false,
   "reason": "SL",
+  "filled": true
+ },
+ "a931b814129f": {
+  "status": "CANCELED",
+  "outcome": "CANCELED",
+  "r": null,
+  "fill_time": null,
+  "end_time": "2026-12-30 08:56:00+00:00",
+  "ambiguous": false,
+  "reason": "TP1 tercapai sebelum entry terisi",
+  "filled": false
+ },
+ "0b29036e974b": {
+  "status": "ENTRY",
+  "outcome": "",
+  "r": -0.476,
+  "fill_time": "2026-12-30 08:07:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "posisi berjalan",
   "filled": true
  }
 }
