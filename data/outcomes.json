@@ -1348,5 +1348,55 @@
   "ambiguous": false,
   "reason": "SL",
   "filled": true
+ },
+ "0496dc07a720": {
+  "status": "ARMED",
+  "outcome": "",
+  "r": null,
+  "fill_time": null,
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "",
+  "filled": false
+ },
+ "5113607c8bd6": {
+  "status": "ENTRY",
+  "outcome": "",
+  "r": -0.3658,
+  "fill_time": "2026-12-31 06:18:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "posisi berjalan",
+  "filled": true
+ },
+ "464fa0652ed7": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-31 05:44:00+00:00",
+  "end_time": "2026-12-31 06:56:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "3f53b286eb6c": {
+  "status": "ENTRY",
+  "outcome": "",
+  "r": -0.2071,
+  "fill_time": "2026-12-31 07:00:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "posisi berjalan",
+  "filled": true
+ },
+ "c0f5745fc64a": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.1053,
+  "fill_time": "2026-12-31 05:44:00+00:00",
+  "end_time": "2026-12-31 06:18:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
  }
 }
