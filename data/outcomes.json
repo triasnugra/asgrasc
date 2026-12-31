@@ -1350,19 +1350,19 @@
   "filled": true
  },
  "0496dc07a720": {
-  "status": "ARMED",
-  "outcome": "",
+  "status": "EXPIRED",
+  "outcome": "EXPIRED",
   "r": null,
   "fill_time": null,
-  "end_time": null,
+  "end_time": "2026-12-31 11:44:00+00:00",
   "ambiguous": false,
-  "reason": "",
+  "reason": "masa berlaku habis sebelum entry terisi",
   "filled": false
  },
  "5113607c8bd6": {
   "status": "ENTRY",
   "outcome": "",
-  "r": -0.3658,
+  "r": -0.7436,
   "fill_time": "2026-12-31 06:18:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -1380,13 +1380,13 @@
   "filled": true
  },
  "3f53b286eb6c": {
-  "status": "ENTRY",
-  "outcome": "",
-  "r": -0.2071,
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
   "fill_time": "2026-12-31 07:00:00+00:00",
-  "end_time": null,
+  "end_time": "2026-12-31 09:26:00+00:00",
   "ambiguous": false,
-  "reason": "posisi berjalan",
+  "reason": "SL",
   "filled": true
  },
  "c0f5745fc64a": {
@@ -1397,6 +1397,16 @@
   "end_time": "2026-12-31 06:18:00+00:00",
   "ambiguous": false,
   "reason": "SL",
+  "filled": true
+ },
+ "bd80fded2627": {
+  "status": "ENTRY",
+  "outcome": "",
+  "r": 5.6284,
+  "fill_time": "2026-12-31 08:07:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "posisi berjalan",
   "filled": true
  }
 }
