@@ -1360,13 +1360,13 @@
   "filled": false
  },
  "5113607c8bd6": {
-  "status": "ENTRY",
-  "outcome": "",
-  "r": -0.7436,
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
   "fill_time": "2026-12-31 06:18:00+00:00",
-  "end_time": null,
+  "end_time": "2026-12-31 14:24:00+00:00",
   "ambiguous": false,
-  "reason": "posisi berjalan",
+  "reason": "SL",
   "filled": true
  },
  "464fa0652ed7": {
@@ -1400,13 +1400,43 @@
   "filled": true
  },
  "bd80fded2627": {
-  "status": "ENTRY",
-  "outcome": "",
-  "r": 5.6284,
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
   "fill_time": "2026-12-31 08:07:00+00:00",
-  "end_time": null,
+  "end_time": "2026-12-31 16:28:00+00:00",
   "ambiguous": false,
-  "reason": "posisi berjalan",
+  "reason": "SL",
+  "filled": true
+ },
+ "134285ed9f23": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.0707,
+  "fill_time": "2026-12-31 13:43:00+00:00",
+  "end_time": "2026-12-31 15:41:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "c13c56e7cc71": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-31 13:32:00+00:00",
+  "end_time": "2026-12-31 15:20:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "c92a29babdd6": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2026-12-31 14:09:00+00:00",
+  "end_time": "2026-12-31 14:51:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
   "filled": true
  }
 }
