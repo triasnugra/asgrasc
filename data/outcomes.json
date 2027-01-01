@@ -1440,10 +1440,20 @@
   "filled": true
  },
  "8e97aa248e23": {
+  "status": "TP2",
+  "outcome": "TP2",
+  "r": 1.7823,
+  "fill_time": "2026-12-31 23:46:00+00:00",
+  "end_time": "2027-01-01 06:33:00+00:00",
+  "ambiguous": false,
+  "reason": "",
+  "filled": true
+ },
+ "bd96b5d16a3f": {
   "status": "ENTRY",
   "outcome": "",
-  "r": -0.4488,
-  "fill_time": "2026-12-31 23:46:00+00:00",
+  "r": 2.8513,
+  "fill_time": "2027-01-01 01:59:00+00:00",
   "end_time": null,
   "ambiguous": false,
   "reason": "posisi berjalan",
