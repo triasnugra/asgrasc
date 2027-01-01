@@ -1452,11 +1452,41 @@
  "bd96b5d16a3f": {
   "status": "ENTRY",
   "outcome": "",
-  "r": 4.3947,
+  "r": 0.9258,
   "fill_time": "2027-01-01 01:59:00+00:00",
   "end_time": null,
   "ambiguous": false,
   "reason": "posisi berjalan",
   "filled": true
+ },
+ "db590497f758": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.107,
+  "fill_time": "2027-01-01 18:12:00+00:00",
+  "end_time": "2027-01-01 21:17:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
+ },
+ "f4d96709d2d6": {
+  "status": "TP2",
+  "outcome": "TP2",
+  "r": 3.5322,
+  "fill_time": "2027-01-01 17:15:00+00:00",
+  "end_time": "2027-01-01 21:17:00+00:00",
+  "ambiguous": false,
+  "reason": "",
+  "filled": true
+ },
+ "838230fa8d30": {
+  "status": "CANCELED",
+  "outcome": "CANCELED",
+  "r": null,
+  "fill_time": null,
+  "end_time": "2027-01-01 17:13:00+00:00",
+  "ambiguous": false,
+  "reason": "TP1 tercapai sebelum entry terisi",
+  "filled": false
  }
 }
