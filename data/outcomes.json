@@ -1492,7 +1492,7 @@
  "0c17fb1b30e5": {
   "status": "TP1",
   "outcome": "",
-  "r": 1.4456,
+  "r": 1.9438,
   "fill_time": "2027-01-01 22:49:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -1518,5 +1518,25 @@
   "ambiguous": false,
   "reason": "TP1 tercapai sebelum entry terisi",
   "filled": false
+ },
+ "ea02d5f3d6be": {
+  "status": "ENTRY",
+  "outcome": "",
+  "r": 0.8255,
+  "fill_time": "2027-01-02 03:09:00+00:00",
+  "end_time": null,
+  "ambiguous": false,
+  "reason": "posisi berjalan",
+  "filled": true
+ },
+ "65a19dbbbc6e": {
+  "status": "SL",
+  "outcome": "SL",
+  "r": -1.14,
+  "fill_time": "2027-01-02 03:09:00+00:00",
+  "end_time": "2027-01-02 04:00:00+00:00",
+  "ambiguous": false,
+  "reason": "SL",
+  "filled": true
  }
 }
