@@ -1490,13 +1490,13 @@
   "filled": false
  },
  "0c17fb1b30e5": {
-  "status": "TP1",
-  "outcome": "",
-  "r": 1.5011,
+  "status": "TP2",
+  "outcome": "TP2",
+  "r": 2.5835,
   "fill_time": "2027-01-01 22:49:00+00:00",
-  "end_time": null,
+  "end_time": "2027-01-02 15:39:00+00:00",
   "ambiguous": false,
-  "reason": "TP1 tercapai, sisa berjalan",
+  "reason": "",
   "filled": true
  },
  "7830fca16300": {
@@ -1522,7 +1522,7 @@
  "ea02d5f3d6be": {
   "status": "ENTRY",
   "outcome": "",
-  "r": 0.1336,
+  "r": 1.7251,
   "fill_time": "2027-01-02 03:09:00+00:00",
   "end_time": null,
   "ambiguous": false,
@@ -1540,13 +1540,13 @@
   "filled": true
  },
  "c2f6d75021a6": {
-  "status": "ENTRY",
-  "outcome": "",
-  "r": -0.3773,
+  "status": "TP2",
+  "outcome": "TP2",
+  "r": 1.7414,
   "fill_time": "2027-01-02 08:04:00+00:00",
-  "end_time": null,
+  "end_time": "2027-01-02 15:24:00+00:00",
   "ambiguous": false,
-  "reason": "posisi berjalan",
+  "reason": "",
   "filled": true
  }
 }
